@@ -91,13 +91,10 @@ if(NOT DEFINED BUILD_SHARED_LIBS OR NOT BUILD_SHARED_LIBS)
 endif()
 
 set(CMAKE_OPT_INSTALL TRUE)
+if(COMMAND xpAlias)
+  xpAlias(GLEW::GLEW glew_s)
+endif()
 if(COMMAND xpExternPackage)
-  string(JOIN "\n" EXT3
-    "if(NOT TARGET GLEW::GLEW)"
-    "  add_library(GLEW::GLEW ALIAS ${PROJECT_NAME}::glew_s)"
-    "endif()"
-    ""
-    )
   xpExternPackage(TARGETS_FILE ${targetsFile} ALIAS_NAMESPACE "GLEW"
     LIBRARIES ${targets_to_install} DEFAULT_TARGETS glew_s
     BASE ${CMAKE_PROJECT_NAME}-${GLEW_VERSION} XPDIFF "patch"
